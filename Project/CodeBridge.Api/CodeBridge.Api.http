@@ -1,0 +1,6 @@
+@CodeBridge.Api_HostAddress = http://localhost:5201
+
+GET {{CodeBridge.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

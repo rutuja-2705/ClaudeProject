@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet new *)",
+      "Bash(dotnet sln *)",
+      "Bash(dotnet add *)",
+      "Bash(dotnet build *)",
+      "Bash(python -c \"import json; data=json.load\\(open\\('c:/Users/RGharat/Documents/Stewart/AI/ClaudePractice/Project/CodeBridge.Api/SeedData/stories.json'\\)\\); print\\(f'Count: {len\\(data\\)}, IDs: {data[0][\\\\\"id\\\\\"]}–{data[-1][\\\\\"id\\\\\"]}'\\)\")"
+    ]
+  }
+}

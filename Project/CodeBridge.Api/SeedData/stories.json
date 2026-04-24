@@ -1,0 +1,422 @@
+[
+  {
+    "id": 1001,
+    "title": "Guest checkout without account creation",
+    "description": "As a guest shopper, I want to complete a purchase without creating an account so that I can buy quickly without a sign-up barrier.",
+    "acceptanceCriteria": "- Guest can reach order confirmation without registering\n- Guest is prompted (not forced) to create an account post-purchase\n- Order confirmation email is sent to the provided email address\n- Guest order is retrievable via order ID + email lookup",
+    "tags": "checkout, guest, accounts"
+  },
+  {
+    "id": 1002,
+    "title": "Persist shopping cart across sessions for logged-in users",
+    "description": "As a logged-in customer, I want my cart to be saved when I leave the site so that I can resume shopping without re-adding items.",
+    "acceptanceCriteria": "- Cart persists for at least 30 days after last activity\n- Items added on mobile appear on desktop after login\n- Out-of-stock items added to saved cart display a warning banner\n- Cart merge resolves duplicates by summing quantities, not duplicating rows",
+    "tags": "checkout, cart, sessions"
+  },
+  {
+    "id": 1003,
+    "title": "Apply coupon code during checkout",
+    "description": "As a customer, I want to enter a coupon code at checkout so that I can receive a discount on my order. CONFLICTS_WITH: 1055 — overlapping discount application logic; reconcile which service owns validation.",
+    "acceptanceCriteria": "- Coupon field is visible on the order summary step\n- Invalid or expired codes display a specific error message\n- Discount amount is shown as a line item before payment\n- Only one coupon code can be applied per order",
+    "tags": "checkout, promotions, discounts"
+  },
+  {
+    "id": 1004,
+    "title": "Validate shipping address at checkout",
+    "description": "As a customer, I want my shipping address validated in real time so that I avoid failed deliveries due to typos or undeliverable addresses.",
+    "acceptanceCriteria": "- Address is validated against a postal address API on blur/submit\n- Suggested corrections are offered if the address is close but not exact\n- User can override the validation warning and proceed\n- International addresses outside supported regions show a clear error",
+    "tags": "checkout, shipping, address-validation"
+  },
+  {
+    "id": 1005,
+    "title": "Review full order summary before confirming purchase",
+    "description": "As a customer, I want to review items, pricing, shipping, and taxes on a final summary page so that I can confirm everything is correct before paying.",
+    "acceptanceCriteria": "- Summary shows item list, unit prices, quantities, subtotal, discount, shipping, tax, and total\n- Changing quantity on the summary page recalculates all totals inline\n- Back button returns to the payment step without losing entered data\n- Placing order is disabled if any required field is incomplete",
+    "tags": "checkout, order-summary"
+  },
+  {
+    "id": 1006,
+    "title": "Handle checkout session timeout gracefully",
+    "description": "As a customer, I want to be warned before my checkout session expires so that I do not lose my cart or payment details unexpectedly.",
+    "acceptanceCriteria": "- Warning modal appears 2 minutes before session expiry\n- Extending the session resets the timer without reloading the page\n- On expiry, reserved stock is released and the customer is redirected to cart\n- Payment details are cleared from the page on expiry for security",
+    "tags": "checkout, sessions, security"
+  },
+  {
+    "id": 1007,
+    "title": "Pay with credit or debit card",
+    "description": "As a customer, I want to pay using my credit or debit card so that I can complete my purchase securely.",
+    "acceptanceCriteria": "- Visa, Mastercard, and Amex are accepted\n- Card number is validated with Luhn check before submission\n- Payment form is rendered in a PCI-compliant iframe\n- Declined transactions show the card network's decline reason when available",
+    "tags": "payments, cards, pci"
+  },
+  {
+    "id": 1008,
+    "title": "Pay via PayPal",
+    "description": "As a customer, I want to pay using my PayPal account so that I can avoid entering card details on the site.",
+    "acceptanceCriteria": "- PayPal button is displayed as an alternative payment option on checkout\n- Redirecting to PayPal and returning preserves the cart and order intent\n- Cancelled PayPal flow returns user to the payment step with no order created\n- PayPal transaction ID is stored against the order for reconciliation",
+    "tags": "payments, paypal"
+  },
+  {
+    "id": 1009,
+    "title": "Save a payment method for future purchases",
+    "description": "As a logged-in customer, I want to save a card for future use so that I can check out faster next time. CONFLICTS_WITH: 1012 — saved single-card flow is incompatible with split-payment UX; define precedence.",
+    "acceptanceCriteria": "- Opt-in checkbox is shown during payment — saving is never automatic\n- Saved card shows only last 4 digits and expiry date\n- Customer can delete a saved card from account settings\n- Expired saved cards are flagged and excluded from the default selection",
+    "tags": "payments, saved-cards, accounts"
+  },
+  {
+    "id": 1010,
+    "title": "Retry a failed payment without restarting checkout",
+    "description": "As a customer whose payment has been declined, I want to try a different card or method without losing my order so that I can still complete my purchase.",
+    "acceptanceCriteria": "- Declined payment shows an actionable error message, not a generic failure\n- Customer can update card details or switch method without re-entering address\n- Up to 3 payment attempts are allowed before the order is cancelled\n- Each failed attempt is logged with reason code for fraud monitoring",
+    "tags": "payments, error-handling, retry"
+  },
+  {
+    "id": 1011,
+    "title": "Complete 3D Secure (3DS) authentication",
+    "description": "As a customer paying by card, I want to complete a bank authentication challenge so that my card transaction is protected from fraud.",
+    "acceptanceCriteria": "- 3DS challenge is triggered automatically when required by the issuer\n- Authentication iframe or redirect does not break the checkout flow\n- Failed 3DS results in a clear error and an option to use a different card\n- Orders only proceed to fulfilment after 3DS result is confirmed",
+    "tags": "payments, 3ds, security, fraud"
+  },
+  {
+    "id": 1012,
+    "title": "Split payment between two methods",
+    "description": "As a customer, I want to pay part of my order with store credit and the remainder with a card so that I can use my balance without waste. CONFLICTS_WITH: 1009 — saved single-card selection flow must be redesigned to accommodate split tender.",
+    "acceptanceCriteria": "- Store credit balance is shown and pre-applied automatically if available\n- Remaining balance is clearly calculated and collected via card\n- If card portion is declined, store credit is not deducted\n- Receipt shows each payment method and the amount charged to each",
+    "tags": "payments, store-credit, split-payment"
+  },
+  {
+    "id": 1013,
+    "title": "View order history",
+    "description": "As a logged-in customer, I want to view a list of my past orders so that I can track spending and reorder products. CONFLICTS_WITH: 1029 — GDPR account deletion must define retention policy for order history.",
+    "acceptanceCriteria": "- Orders are listed most-recent first with date, total, and status\n- Each order links to a detail page showing items and tracking info\n- Orders from the last 24 months are displayed by default; older orders are filterable\n- Guest orders are not shown (retrieval via order ID + email instead)",
+    "tags": "orders, history, accounts"
+  },
+  {
+    "id": 1014,
+    "title": "Cancel an order before it is dispatched",
+    "description": "As a customer, I want to cancel my order while it is still being processed so that I do not have to return an unwanted item.",
+    "acceptanceCriteria": "- Cancel option is available only when order status is 'Pending' or 'Processing'\n- Cancellation triggers an immediate refund to the original payment method\n- Stock reserved for the order is released on cancellation\n- Customer receives a cancellation confirmation email",
+    "tags": "orders, cancellation, refunds"
+  },
+  {
+    "id": 1015,
+    "title": "Track order with carrier tracking link",
+    "description": "As a customer, I want to see live tracking information for my shipment so that I know when to expect delivery.",
+    "acceptanceCriteria": "- Tracking number and carrier name are shown on the order detail page\n- A deep link opens the carrier's tracking page in a new tab\n- Tracking section is hidden until the order status reaches 'Shipped'\n- Estimated delivery date is displayed alongside tracking status",
+    "tags": "orders, tracking, shipping"
+  },
+  {
+    "id": 1016,
+    "title": "Reorder items from a previous order",
+    "description": "As a returning customer, I want to reorder a past order with one click so that I can repurchase frequently bought items quickly.",
+    "acceptanceCriteria": "- 'Reorder' button is available on the order detail page\n- All in-stock items from the original order are added to the current cart\n- Out-of-stock or discontinued items are skipped with an inline warning\n- Original prices are not preserved — current prices apply to the new order",
+    "tags": "orders, reorder, cart"
+  },
+  {
+    "id": 1017,
+    "title": "Admin: manually update order status",
+    "description": "As an admin, I want to manually advance or revert an order's status so that I can handle exceptional fulfilment scenarios.",
+    "acceptanceCriteria": "- Status dropdown allows transitions between all defined statuses\n- A mandatory reason field is required when reverting to a previous status\n- Status change triggers the corresponding customer notification\n- Full status change history with timestamps and admin user is logged",
+    "tags": "orders, admin, fulfilment"
+  },
+  {
+    "id": 1018,
+    "title": "Send order confirmation email immediately after purchase",
+    "description": "As a customer, I want to receive an order confirmation email right after checkout so that I have a record of my purchase.",
+    "acceptanceCriteria": "- Email is sent within 60 seconds of order creation\n- Email includes order ID, itemised list, totals, and estimated delivery date\n- Email renders correctly on mobile and desktop email clients\n- A resend confirmation option is available from the order detail page",
+    "tags": "orders, notifications, email"
+  },
+  {
+    "id": 1019,
+    "title": "Display real-time stock level on product page",
+    "description": "As a shopper, I want to see whether an item is in stock before adding it to my cart so that I do not waste time in checkout.",
+    "acceptanceCriteria": "- 'In Stock', 'Low Stock (< 5 remaining)', or 'Out of Stock' label is shown\n- Stock status reflects warehouse quantity minus items reserved in open carts\n- Out-of-stock products disable the 'Add to Cart' button\n- Stock label updates without a full page reload when navigating between variants",
+    "tags": "inventory, product-catalogue, pdp"
+  },
+  {
+    "id": 1020,
+    "title": "Alert admin when SKU stock falls below threshold",
+    "description": "As an inventory manager, I want to receive an alert when a product's stock drops below a configurable threshold so that I can reorder before stock-outs.",
+    "acceptanceCriteria": "- Low-stock threshold is configurable per SKU in the admin panel\n- Alert is sent via email and appears in the admin notification centre\n- Alerts are not repeated more than once every 24 hours for the same SKU\n- Restocking above the threshold clears the alert state",
+    "tags": "inventory, admin, notifications, alerts"
+  },
+  {
+    "id": 1021,
+    "title": "Reserve stock when item is added to cart",
+    "description": "As a customer, I want the item I have added to my cart to be held for me so that it is not sold to someone else while I am checking out. CONFLICTS_WITH: 1024 — soft reservation logic prevents backorder triggers; teams must align on reservation window vs. backorder threshold.",
+    "acceptanceCriteria": "- Stock is soft-reserved for 30 minutes on cart add\n- Reservation is extended automatically if the customer is active in checkout\n- Reservation is released if the cart is abandoned or the session expires\n- Reserve count is reflected in the stock level shown on the product page",
+    "tags": "inventory, cart, checkout"
+  },
+  {
+    "id": 1022,
+    "title": "Sign up for back-in-stock notification",
+    "description": "As a shopper, I want to register my email for an out-of-stock product so that I am notified when it becomes available.",
+    "acceptanceCriteria": "- 'Notify me' form appears when a product is out of stock\n- Both guests and logged-in users can register (email required for guests)\n- Notification is sent within 1 hour of stock being replenished\n- Subscriber list is cleared for a SKU once notification batch is sent",
+    "tags": "inventory, notifications, email"
+  },
+  {
+    "id": 1023,
+    "title": "Admin: bulk update inventory via CSV upload",
+    "description": "As a warehouse manager, I want to upload a CSV file to update stock quantities for multiple SKUs at once so that I can avoid tedious manual entry.",
+    "acceptanceCriteria": "- CSV format is documented and a template is downloadable from the admin panel\n- Rows with invalid SKUs are skipped and reported in a post-import error summary\n- Import preview shows a diff of current vs. new quantities before committing\n- Import is processed asynchronously; admin receives an email when complete",
+    "tags": "inventory, admin, import, bulk"
+  },
+  {
+    "id": 1024,
+    "title": "Allow backorders for out-of-stock products",
+    "description": "As a customer, I want to place an order for an out-of-stock item that will ship when restocked so that I do not miss a product I want. CONFLICTS_WITH: 1021 — if stock reservation is active, available-to-backorder quantity must exclude reserved stock.",
+    "acceptanceCriteria": "- Backorder option is configurable per product by an admin\n- Checkout clearly states expected lead time for backordered items\n- Backorder items are fulfilled in order of purchase date\n- Customer can cancel a backorder at no charge before it ships",
+    "tags": "inventory, backorders, checkout"
+  },
+  {
+    "id": 1025,
+    "title": "Register a new customer account",
+    "description": "As a new visitor, I want to create an account with my email and a password so that I can access order history and saved details.",
+    "acceptanceCriteria": "- Password must be at least 10 characters with at least one number and one symbol\n- Duplicate email addresses are rejected with a clear message and a login link\n- Verification email is sent and must be confirmed before account is active\n- Registration form is accessible and usable with a screen reader",
+    "tags": "accounts, registration, security"
+  },
+  {
+    "id": 1026,
+    "title": "Log in and log out securely",
+    "description": "As a registered customer, I want to log in with my email and password and log out cleanly so that my account is secure.",
+    "acceptanceCriteria": "- Login is rate-limited: account is locked for 15 minutes after 5 failed attempts\n- Session token is invalidated server-side on logout\n- Remember-me option extends session to 30 days using a rotating refresh token\n- Login redirect preserves the page the user was trying to reach",
+    "tags": "accounts, authentication, security, sessions"
+  },
+  {
+    "id": 1027,
+    "title": "Reset forgotten password via email link",
+    "description": "As a customer who has forgotten their password, I want to receive a reset link by email so that I can regain access to my account.",
+    "acceptanceCriteria": "- Reset link is valid for 60 minutes and single-use only\n- Requesting a reset for an unknown email shows the same confirmation as a known email (no enumeration)\n- New password must meet the same strength requirements as registration\n- All active sessions are terminated after a successful password reset",
+    "tags": "accounts, password, security, email"
+  },
+  {
+    "id": 1028,
+    "title": "Manage multiple saved shipping addresses",
+    "description": "As a customer, I want to save and manage multiple shipping addresses in my account so that I can choose between them quickly at checkout.",
+    "acceptanceCriteria": "- Customer can add, edit, and delete addresses from account settings\n- One address can be marked as default and pre-selected at checkout\n- Deleting an address does not affect orders that have already shipped to it\n- Address list supports at least 10 saved addresses",
+    "tags": "accounts, addresses, checkout"
+  },
+  {
+    "id": 1029,
+    "title": "Delete account and personal data (GDPR right to erasure)",
+    "description": "As a customer in the EU, I want to permanently delete my account and all personal data so that the platform complies with my GDPR rights. CONFLICTS_WITH: 1013 — order history retention for legal/financial compliance must be reconciled with erasure; anonymise rather than delete order records.",
+    "acceptanceCriteria": "- Account deletion request is confirmed by re-entering the account password\n- Personal data (name, email, addresses, payment tokens) is erased within 30 days\n- Order records are anonymised rather than deleted to satisfy financial reporting requirements\n- Customer receives an email confirming the deletion request has been received",
+    "tags": "accounts, gdpr, privacy, compliance"
+  },
+  {
+    "id": 1030,
+    "title": "Sign in with Google or Facebook",
+    "description": "As a new or returning customer, I want to log in using my Google or Facebook account so that I do not need a separate password. CONFLICTS_WITH: 1029 — social login accounts are linked to third-party identities; GDPR deletion must also revoke OAuth tokens.",
+    "acceptanceCriteria": "- 'Continue with Google' and 'Continue with Facebook' buttons are shown on login and registration pages\n- A new account is created automatically on first social login if no matching email exists\n- Customer can link or unlink social providers from account settings\n- Social login users are prompted to set a local password to enable non-social login as a fallback",
+    "tags": "accounts, social-login, oauth, authentication"
+  },
+  {
+    "id": 1031,
+    "title": "Send order shipped notification to customer",
+    "description": "As a customer, I want to be notified by email when my order has been dispatched so that I know to expect a delivery.",
+    "acceptanceCriteria": "- Email is triggered within 10 minutes of order status changing to 'Shipped'\n- Email includes carrier name, tracking number, and a link to track the package\n- Email is sent to the address used at checkout, not necessarily the account email\n- A duplicate shipment email is not sent if the webhook fires more than once",
+    "tags": "notifications, email, orders, shipping"
+  },
+  {
+    "id": 1032,
+    "title": "Notify customer when a wishlisted item is back in stock",
+    "description": "As a customer, I want an email when a product I have wishlisted comes back into stock so that I can purchase it before it sells out again.",
+    "acceptanceCriteria": "- Notification is sent for products explicitly added to the wishlist, not just browsed\n- Email links directly to the product page with the correct variant pre-selected\n- Customer can manage wishlist notification preferences from account settings\n- Notification is sent only once per restock event per customer per SKU",
+    "tags": "notifications, email, inventory, wishlist"
+  },
+  {
+    "id": 1033,
+    "title": "Opt in and out of promotional emails",
+    "description": "As a customer, I want to control whether I receive marketing emails so that my inbox is not cluttered with unwanted promotions.",
+    "acceptanceCriteria": "- Opt-in checkbox is shown during registration and is unchecked by default\n- Unsubscribe link in every promotional email immediately removes the customer from the list\n- Opt-out is effective within 24 hours and confirmed by a transactional email\n- Transactional emails (order confirmation, shipping) are not affected by marketing opt-out",
+    "tags": "notifications, email, marketing, compliance"
+  },
+  {
+    "id": 1034,
+    "title": "Receive order status updates via SMS",
+    "description": "As a customer, I want to opt in to SMS notifications for my order so that I can receive updates without checking my email.",
+    "acceptanceCriteria": "- SMS opt-in is presented during checkout if a mobile number is provided\n- SMS is sent for 'Order Confirmed', 'Shipped', and 'Out for Delivery' events\n- Customer can stop SMS at any time by replying STOP\n- International numbers are supported for markets where SMS is enabled",
+    "tags": "notifications, sms, orders"
+  },
+  {
+    "id": 1035,
+    "title": "Receive browser push notifications for order updates",
+    "description": "As a customer using the web app, I want to opt in to push notifications so that I get real-time order updates without opening email.",
+    "acceptanceCriteria": "- Push permission is requested only after the customer has placed an order\n- Notifications are sent for 'Shipped' and 'Delivered' events\n- Denied push permission does not affect any other site functionality\n- Push notification includes order ID and a deep link to the order detail page",
+    "tags": "notifications, push, browser, orders"
+  },
+  {
+    "id": 1036,
+    "title": "Manage all notification preferences from a single preferences centre",
+    "description": "As a customer, I want a single page to control all my notification settings so that I do not have to hunt through account settings to find each toggle.",
+    "acceptanceCriteria": "- Preferences centre shows email, SMS, and push toggles grouped by event type\n- Changes are saved immediately with a confirmation toast — no separate save button required\n- Marketing and transactional categories are shown separately and labelled clearly\n- Preferences centre is reachable from every notification email footer",
+    "tags": "notifications, accounts, settings"
+  },
+  {
+    "id": 1037,
+    "title": "Initiate a return request from order history",
+    "description": "As a customer, I want to start a return from my order history so that I can get a refund or exchange for an item I am not satisfied with.",
+    "acceptanceCriteria": "- Return option is available for orders delivered within the last 30 days\n- Customer selects the item(s) to return and a reason from a predefined list\n- Multi-item orders support partial returns\n- Customer receives a return reference number immediately after submission",
+    "tags": "returns, refunds, orders"
+  },
+  {
+    "id": 1038,
+    "title": "Download prepaid return shipping label",
+    "description": "As a customer who has initiated a return, I want to download a prepaid return label so that I can send the item back without paying for postage.",
+    "acceptanceCriteria": "- Label is available as a PDF download from the return confirmation page and email\n- Label is valid for 14 days from return request approval\n- Label includes the correct return warehouse address, not the dispatch address\n- Label generation failure shows a customer support contact link as fallback",
+    "tags": "returns, shipping, label"
+  },
+  {
+    "id": 1039,
+    "title": "Receive refund to original payment method",
+    "description": "As a customer whose return has been approved, I want my refund credited back to the card or account I paid with so that the money goes to the right place.",
+    "acceptanceCriteria": "- Refund is initiated within 1 business day of the return being marked as received\n- Refund amount equals the item price plus any return shipping cost where applicable\n- Customer receives an email with the refund amount and expected processing time\n- Refund failure (e.g. card expired) triggers an alert for admin to resolve manually",
+    "tags": "returns, refunds, payments"
+  },
+  {
+    "id": 1040,
+    "title": "Choose exchange instead of refund during return",
+    "description": "As a customer, I want to exchange a returned item for a different size or colour so that I get a product I want without a full refund cycle.",
+    "acceptanceCriteria": "- Exchange option is offered alongside refund during the return flow\n- Customer selects the replacement variant; stock is checked before confirming\n- If the exchange item is out of stock, customer is offered a refund instead\n- Exchange order is created automatically and the replacement ships within 2 business days",
+    "tags": "returns, exchange, inventory"
+  },
+  {
+    "id": 1041,
+    "title": "Admin: approve or reject customer return requests",
+    "description": "As an admin, I want to review and action return requests so that I can enforce the returns policy and prevent abuse.",
+    "acceptanceCriteria": "- Return requests are listed in a queue sorted by submission date\n- Admin can approve, reject, or request more information from the customer\n- Rejection requires a reason which is sent to the customer by email\n- Approved returns automatically trigger label generation and refund processing",
+    "tags": "returns, admin, fulfilment"
+  },
+  {
+    "id": 1042,
+    "title": "Issue partial refund for returned damaged item",
+    "description": "As an admin, I want to issue a partial refund when a returned item is received in a damaged condition so that the refund reflects the item's actual returned value.",
+    "acceptanceCriteria": "- Partial refund amount is entered manually by the admin with a mandatory reason\n- Customer is notified of the partial refund amount and reason before it is processed\n- Partial refund amount cannot exceed the original item price\n- Partial refund is clearly distinguished from a full refund in reporting",
+    "tags": "returns, refunds, admin"
+  },
+  {
+    "id": 1043,
+    "title": "Browse products by category and sub-category",
+    "description": "As a shopper, I want to navigate a category hierarchy so that I can discover products relevant to what I am looking for.",
+    "acceptanceCriteria": "- Navigation menu shows top-level categories and expands to reveal sub-categories\n- Category pages show product count in the heading\n- Breadcrumb trail is shown on all category and sub-category pages\n- Empty categories (0 products) are hidden from the navigation",
+    "tags": "product-catalogue, navigation, browsing"
+  },
+  {
+    "id": 1044,
+    "title": "View product detail page with full information",
+    "description": "As a shopper, I want to see a comprehensive product page so that I can make an informed purchase decision.",
+    "acceptanceCriteria": "- Page shows name, description, price, stock status, and all available variants\n- Product images are zoomable on desktop and swipeable on mobile\n- Structured data markup (schema.org/Product) is present for SEO\n- Related products section shows at least 4 recommendations",
+    "tags": "product-catalogue, pdp, seo"
+  },
+  {
+    "id": 1045,
+    "title": "View and zoom product image gallery",
+    "description": "As a shopper, I want to browse multiple product images and zoom in so that I can inspect details before buying.",
+    "acceptanceCriteria": "- Gallery supports at least 8 images per product\n- Thumbnail strip allows direct navigation to any image\n- Zoom is triggered on hover (desktop) or pinch-to-zoom (mobile)\n- Alt text is required on every image for accessibility compliance",
+    "tags": "product-catalogue, images, accessibility"
+  },
+  {
+    "id": 1046,
+    "title": "Admin: add a new product to the catalogue",
+    "description": "As a merchandiser, I want to create a new product listing so that it appears on the site for customers to purchase.",
+    "acceptanceCriteria": "- Form validates that name, category, price, and at least one image are provided\n- Product can be saved as draft and published separately\n- Publishing a product without stock set to > 0 triggers a confirmation warning\n- New product URL slug is auto-generated from the name but is editable",
+    "tags": "product-catalogue, admin, merchandising"
+  },
+  {
+    "id": 1047,
+    "title": "Admin: bulk import products via CSV",
+    "description": "As a merchandiser, I want to import a large product list from a CSV file so that I can populate the catalogue without manual data entry.",
+    "acceptanceCriteria": "- CSV template with required columns is available to download\n- Rows missing required fields are skipped and listed in an error report\n- Successful import creates products in draft state, not auto-published\n- Import handles up to 5,000 rows without timing out",
+    "tags": "product-catalogue, admin, import, bulk"
+  },
+  {
+    "id": 1048,
+    "title": "Select product variant (size and colour) on product page",
+    "description": "As a shopper, I want to choose a specific size and colour before adding an item to my cart so that I get exactly the variant I want.",
+    "acceptanceCriteria": "- All available variants are shown as selectable swatches or dropdowns\n- Unavailable variant combinations are visually disabled, not hidden\n- Selecting a variant updates the price, image, and stock status without a page reload\n- Attempting to add to cart without selecting all required options shows an inline error",
+    "tags": "product-catalogue, pdp, variants, cart"
+  },
+  {
+    "id": 1049,
+    "title": "Search for products by keyword",
+    "description": "As a shopper, I want to type a keyword into the search bar and see relevant products so that I can quickly find what I am looking for.",
+    "acceptanceCriteria": "- Search returns results within 500ms for 95% of queries\n- Results include full-text match on product name, description, and tags\n- Misspelled queries return results using fuzzy matching with a 'Did you mean?' suggestion\n- Zero-result searches log the query for admin review",
+    "tags": "search, discovery"
+  },
+  {
+    "id": 1050,
+    "title": "Filter search results by facets",
+    "description": "As a shopper, I want to narrow search results by price, category, brand, and other attributes so that I can find the right product faster.",
+    "acceptanceCriteria": "- Facet counts update dynamically as filters are applied without a full page reload\n- Multiple values within the same facet are combined with OR logic\n- Active filters are shown as dismissible tags at the top of results\n- Clearing all filters restores the full result set",
+    "tags": "search, filters, facets"
+  },
+  {
+    "id": 1051,
+    "title": "Sort search results by relevance, price, and rating",
+    "description": "As a shopper, I want to sort search results so that I can view products in the order most useful to me.",
+    "acceptanceCriteria": "- Sort options: Relevance, Price low-to-high, Price high-to-low, Newest, Customer rating\n- Selected sort persists when additional filters are applied\n- Sort defaults to Relevance for keyword searches and Newest for category browse\n- Sort selection is preserved in the URL for shareability",
+    "tags": "search, sorting, filters"
+  },
+  {
+    "id": 1052,
+    "title": "See autocomplete suggestions while typing in search",
+    "description": "As a shopper, I want to see search suggestions appear as I type so that I can find products quickly without completing my query.",
+    "acceptanceCriteria": "- Suggestions appear after the third character is entered with < 200ms latency\n- Up to 8 suggestions are shown, mixing product names and category terms\n- Keyboard arrow keys navigate suggestions; Enter selects the highlighted one\n- Suggestions are debounced to avoid excessive API calls on fast typing",
+    "tags": "search, autocomplete, ux"
+  },
+  {
+    "id": 1053,
+    "title": "Show helpful no-results page with alternative suggestions",
+    "description": "As a shopper who finds no search results, I want to see helpful alternatives so that I do not hit a dead end.",
+    "acceptanceCriteria": "- No-results page shows the query that was searched\n- At least 3 spelling-corrected alternative queries are suggested\n- A curated list of popular or trending products is shown below suggestions\n- The search input is pre-filled with the failed query for easy correction",
+    "tags": "search, error-handling, discovery"
+  },
+  {
+    "id": 1054,
+    "title": "Admin: configure search synonyms",
+    "description": "As an admin, I want to map synonyms (e.g. 'sofa' → 'couch') so that customers using different terminology still find relevant products.",
+    "acceptanceCriteria": "- Synonym pairs are editable in the admin panel without a code deployment\n- Changes to synonyms take effect within 5 minutes\n- One-way and two-way synonym mappings are both supported\n- Admin can export the current synonym list as CSV for review",
+    "tags": "search, admin, synonyms, configuration"
+  },
+  {
+    "id": 1055,
+    "title": "Apply a promotional discount code at checkout",
+    "description": "As a customer, I want to enter a promo code to receive a discount so that I benefit from current promotions. CONFLICTS_WITH: 1003 — both stories define coupon entry at checkout; one owner must control the discount service. CONFLICTS_WITH: 1057 — stacking a promo code on top of a Buy X Get Y offer is undefined; business rules needed.",
+    "acceptanceCriteria": "- Promo code field is on the cart and checkout pages\n- Applied discount is shown as a negative line item on the order summary\n- Codes are case-insensitive and leading/trailing whitespace is trimmed automatically\n- A promo code cannot reduce the order total below £0",
+    "tags": "promotions, discounts, checkout"
+  },
+  {
+    "id": 1056,
+    "title": "Admin: create and manage discount codes",
+    "description": "As a marketing manager, I want to create discount codes with configurable rules so that I can run targeted promotions.",
+    "acceptanceCriteria": "- Code type options: percentage off, fixed amount off, free shipping\n- Each code can have a usage limit (total redemptions) and an expiry date\n- Codes can be restricted to specific product categories or a minimum order value\n- Admin can export a usage report showing redemption count and total discount given",
+    "tags": "promotions, admin, discounts"
+  },
+  {
+    "id": 1057,
+    "title": "Apply Buy X Get Y promotion automatically",
+    "description": "As a customer, I want eligible promotions to be applied automatically to my cart so that I do not miss savings I have qualified for. CONFLICTS_WITH: 1055 — stacking auto-applied BXGY with a manually entered promo code is undefined; promotion priority rules must be established.",
+    "acceptanceCriteria": "- BXGY promotion is applied when qualifying items are detected in the cart\n- Promotion is shown as a distinct line item with a descriptive label\n- If the qualifying item is removed, the promotion discount is also removed\n- Multiple BXGY promotions can be active, but only the highest value is applied per cart",
+    "tags": "promotions, cart, discounts"
+  },
+  {
+    "id": 1058,
+    "title": "Display countdown timer for flash sale pricing",
+    "description": "As a shopper, I want to see a countdown timer on flash sale products so that I understand the urgency and decide quickly.",
+    "acceptanceCriteria": "- Timer shows hours, minutes, and seconds remaining and counts down in real time\n- Timer is visible on the product page and search/category result cards\n- When the timer reaches zero, the sale price reverts to RRP without a page reload\n- Flash sale badge is hidden from search results after expiry without manual intervention",
+    "tags": "promotions, flash-sale, pdp, ux"
+  },
+  {
+    "id": 1059,
+    "title": "Earn loyalty points on every qualifying purchase",
+    "description": "As a loyalty programme member, I want to earn points for every pound I spend so that I am rewarded for shopping with the platform. CONFLICTS_WITH: 1060 — if points are redeemed in the same order they are earned, double-dipping rules must be defined.",
+    "acceptanceCriteria": "- 1 point is awarded per £1 spent, excluding shipping and taxes\n- Points are credited to the account within 24 hours of order delivery\n- Points are not awarded on orders that are subsequently fully refunded\n- Points balance is visible on the account dashboard and checkout summary",
+    "tags": "promotions, loyalty, accounts"
+  },
+  {
+    "id": 1060,
+    "title": "Redeem loyalty points as a discount at checkout",
+    "description": "As a loyalty programme member, I want to use my accumulated points towards my order so that my loyalty is tangibly rewarded. CONFLICTS_WITH: 1059 — simultaneous earning and redemption on the same order requires a defined processing order to avoid infinite loops.",
+    "acceptanceCriteria": "- Points redemption option appears at checkout if the customer has a redeemable balance\n- Minimum redemption is 100 points (£1 value); redemption is in 100-point increments\n- Points redeemed on an order are reversed if the order is cancelled or fully refunded\n- Remaining points balance is shown in real time as the customer adjusts the redemption amount",
+    "tags": "promotions, loyalty, checkout, accounts"
+  }
+]
